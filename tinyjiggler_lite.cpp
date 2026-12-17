@@ -76,8 +76,9 @@ extern "C" void Start()
     // shows about 0.25 MB instead of 2 MB. -1, -1: drop as many pages as possible.
     SetProcessWorkingSetSize(GetCurrentProcess(), static_cast<SIZE_T>(-1), static_cast<SIZE_T>(-1));
 
-    // Sleep until you would reach the idle limit, or until told to stop.
-    DWORD wait = kLimitMs;
+    // Sleep until you would reach the idle limit, or until told to stop. The
+    // first check is right away: you may be idle already (a startup entry).
+    DWORD wait = 0;
     while (WaitForSingleObject(stop, wait) == WAIT_TIMEOUT) {
         DWORD idle = IdleMs();
         if (idle >= kLimitMs) {                // you are idle: nudge, check again later
