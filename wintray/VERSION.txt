@@ -1,0 +1,2 @@
+v1.5.1 (commit 9bb50a4, 2026-12-18)
+Source: https://github.com/waitingate/wintray (MIT). Only wintray.h, wintray.c and LICENSE are needed.
